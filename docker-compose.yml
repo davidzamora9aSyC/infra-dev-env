@@ -1,0 +1,31 @@
+services:
+  postgres:
+    image: postgres:15
+    container_name: dev_postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: root
+      POSTGRES_PASSWORD: rootpassword
+      POSTGRES_DB: main_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - ms-network
+
+  redis:
+    image: redis:7-alpine
+    container_name: dev_redis
+    restart: unless-stopped
+    ports:
+      - "6379:6379"
+    networks:
+      - ms-network
+
+volumes:
+  postgres_data:
+
+networks:
+  ms-network:
+    name: ms-network
